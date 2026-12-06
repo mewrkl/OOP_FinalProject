@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "required": ["status", "reason", "topic", "subject", "readability", "key_concepts", "questions"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ok", "rejected"],
+      "description": "Indicates whether the notes were successfully processed or rejected as non-study material."
+    },
+    "reason": {
+      "type": "string",
+      "description": "Explanation for the status (e.g., why it was rejected, or summary of processing)."
+    },
+    "topic": {
+      "type": "string",
+      "description": "The specific topic or chapter derived from the notes."
+    },
+    "subject": {
+      "type": "string",
+      "description": "The broader academic subject or course name."
+    },
+    "readability": {
+      "type": "string",
+      "enum": ["clear", "partial", "unreadable"],
+      "description": "Assessment of how legible the input notes/images were."
+    },
+    "key_concepts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 3,
+      "maxItems": 6,
+      "description": "List of 3 to 6 key concepts extracted from the notes."
+    },
+    "questions": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["question_text", "choices", "correct_index", "explanation_steps", "wrong_choice_reasons", "difficulty"],
+        "properties": {
+          "question_text": {
+            "type": "string",
+            "description": "The text of the multiple-choice question."
+          },
+          "choices": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "Exactly 4 possible choices for the question."
+          },
+          "correct_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "The zero-based index of the correct choice in the choices array."
+          },
+          "explanation_steps": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1,
+            "description": "Step-by-step breakdown explaining why the correct answer is right."
+          },
+          "wrong_choice_reasons": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "One line per choice, in the same order as choices, saying why that choice is wrong. Empty string for the correct choice."
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": ["easy", "medium", "hard"],
+            "description": "The cognitive difficulty level of the question."
+          }
+        }
+      },
+      "description": "The list of generated multiple-choice questions based on the notes."
+    }
+  }
+}
